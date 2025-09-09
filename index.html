@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arya Dharma Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <style>
+    body {
+      background: #f6f6f3;
+      color: #1b4fae;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+    .nav-active {
+      border-bottom: 2px solid #1b4fae;
+      color: #1b4fae !important;
+    }
+    .btn-blue {
+      background: #1b4fae;
+      color: #fff;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-blue:hover {
+      background: #fff;
+      color: #1b4fae;
+      border: 2px solid #1b4fae;
+    }
+    .icon-btn {
+      background: #1b4fae;
+      color: #fff;
+      border-radius: 9999px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      box-shadow: 0 2px 8px #1b4fae33;
+      border: none;
+    }
+    .icon-btn:hover {
+      background: #fff;
+      color: #1b4fae;
+      transform: scale(1.12) translateY(-4px);
+      border: 2px solid #1b4fae;
+    }
+    .blue-title {
+      color: #1b4fae;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .blue-accent {
+      background: #1b4fae;
+      color: #fff;
+      border-radius: 0.5rem;
+      padding: 0.1em 0.5em;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .blue-card {
+      background: #fff;
+      color: #1b4fae;
+      border-radius: 1rem;
+      box-shadow: 0 6px 24px #1b4fae22;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .blue-card:hover, .blue-card:focus {
+      background: #1b4fae;
+      color: #fff;
+      box-shadow: 0 8px 32px #1b4fae55;
+    }
+    .profile-photo {
+      border-radius: 1.5rem;
+      object-fit: cover;
+      width: 300px;
+      height: 533px;
+      box-shadow: none;
+      border: none;
+      background: none;
+      max-width: 90vw;
+      max-height: 70vh;
+    }
+    @media (max-width: 640px) {
+      .profile-photo { width: 160px; height: 284px; }
+      .blue-card { padding: 1rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <header class="fixed top-0 left-0 w-full px-6 py-4 flex justify-between items-center z-50 bg-[#f6f6f3] shadow-md">
+    <div class="flex items-center">
+      <a href="#home" class="text-3xl font-extrabold blue-title hover:scale-110 transition-transform">PORTOFOLIO</a>
+      <button id="nightToggle" class="ml-6 px-4 py-2 rounded-full btn-blue font-bold shadow-md text-base">
+        Night Mode
+      </button>
+    </div>
+    <nav class="hidden md:flex space-x-8 text-lg font-bold">
+      <a href="#home" class="hover:text-[#1b4fae] nav-active transition-colors">Home</a>
+      <a href="#services" class="hover:text-[#1b4fae] transition-colors">Services</a>
+      <a href="#skills" class="hover:text-[#1b4fae] transition-colors">Skills</a>
+      <a href="#education" class="hover:text-[#1b4fae] transition-colors">Education</a>
+      <a href="#project" class="hover:text-[#1b4fae] transition-colors">Project</a>
+      <a href="#contact" class="hover:text-[#1b4fae] transition-colors">Contact</a>
+    </nav>
+  </header>
+
+
+  <section id="home" class="relative min-h-screen flex flex-col md:flex-row justify-center items-center gap-12 px-6 pt-36 mb-24" data-aos="fade-up">
+
+    <div class="absolute inset-0 pointer-events-none z-0">
+      <svg width="100%" height="100%" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <g opacity="0.13">
+          <rect x="100" y="100" width="400" height="600" rx="40" stroke="#1b4fae" stroke-width="3"/>
+          <rect x="700" y="200" width="600" height="400" rx="60" stroke="#1b4fae" stroke-width="3"/>
+          <circle cx="1200" cy="150" r="80" stroke="#1b4fae" stroke-width="3"/>
+          <path d="M200 700 Q400 600 600 700" stroke="#1b4fae" stroke-width="3" fill="none"/>
+          <path d="M900 600 Q1100 700 1300 600" stroke="#1b4fae" stroke-width="3" fill="none"/>
+     
+          <circle cx="300" cy="200" r="18" stroke="#1b4fae" stroke-width="2"/>
+          <rect x="350" y="350" width="40" height="40" rx="8" stroke="#1b4fae" stroke-width="2"/>
+          <rect x="1200" y="600" width="60" height="20" rx="6" stroke="#1b4fae" stroke-width="2"/>
+          <circle cx="800" cy="500" r="12" stroke="#1b4fae" stroke-width="2"/>
+          <rect x="600" y="120" width="30" height="30" rx="6" stroke="#1b4fae" stroke-width="2"/>
+          <path d="M1300 300 l40 0 l0 40 l-40 0 Z" stroke="#1b4fae" stroke-width="2" fill="none"/>
+          <circle cx="500" cy="700" r="10" stroke="#1b4fae" stroke-width="2"/>
+          <rect x="200" y="600" width="24" height="24" rx="4" stroke="#1b4fae" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+  
+    <div class="relative z-10 flex-shrink-0 flex justify-center md:justify-start w-full md:w-auto mb-8 md:mb-0">
+      <img src="ProfileAr.png" alt="profile" class="profile-photo" style="width:400px; height:710px; max-width:90vw; max-height:80vh;">
+    </div>
+   
+    <div class="relative z-10 flex flex-col justify-center text-center md:text-left max-w-xl w-full h-full">
+      <h1 class="text-5xl md:text-6xl font-bold leading-tight blue-title mb-4 flex flex-wrap items-center justify-center md:justify-start gap-4">
+        Hi, I'm <span class="blue-accent">Arya Dharma</span>
+      </h1>
+      <h3 class="text-2xl md:text-3xl font-bold my-3 blue-title">
+        I'm a <span class="blue-accent" id="typing"></span>
+      </h3>
+      <p class="text-base md:text-lg leading-relaxed mb-6 font-semibold">
+        Computer Science student passionate about building creative software and interactive experiences.<br>
+        Focused on web development, desktop apps, and modern UI design.
+      </p>
+    
+      <div class="flex justify-center md:justify-start space-x-6 my-6">
+        <a href="#" class="icon-btn" title="LinkedIn" target="_blank" rel="noopener">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="#" class="icon-btn" title="Github" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://instagram.com/aryadharma._" class="icon-btn" title="Instagram" target="_blank" rel="noopener">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="w-full h-1 bg-[#1b4fae] my-12 rounded-full"></div>
+
+ 
+  <section id="services" class="py-16 px-6 mb-24" data-aos="fade-up">
+    <h2 class="text-3xl md:text-4xl blue-title mb-8 text-center">Services</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="blue-card p-6">
+        <i class="fa-solid fa-code text-3xl mb-4"></i>
+        <h3 class="text-xl mb-2">Web Development</h3>
+        <p>Building modern, responsive, and interactive websites tailored to your needs.</p>
+      </div>
+      <div class="blue-card p-6">
+        <i class="fa-solid fa-desktop text-3xl mb-4"></i>
+        <h3 class="text-xl mb-2">Desktop Applications</h3>
+        <p>Creating desktop apps with professional UI and complete features.</p>
+      </div>
+      <div class="blue-card p-6">
+        <i class="fa-solid fa-palette text-3xl mb-4"></i>
+        <h3 class="text-xl mb-2">UI/UX Design</h3>
+        <p>Designing attractive and user-friendly interfaces for digital products.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="w-full h-1 bg-[#1b4fae] my-12 rounded-full"></div>
+
+
+  <section id="skills" class="py-16 px-6 mb-24" data-aos="fade-up">
+    <h2 class="text-3xl md:text-4xl blue-title mb-8 text-center">Skills</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-x-4 gap-y-6">
+      <div class="blue-card p-4 text-center flex flex-col items-center">
+        <i class="fa-brands fa-java text-4xl mb-2"></i>
+        Java
+      </div>
+      <div class="blue-card p-4 text-center flex flex-col items-center">
+        <i class="fa-brands fa-python text-4xl mb-2"></i>
+        Python
+      </div>
+      <div class="blue-card p-4 text-center flex flex-col items-center">
+        <i class="fa-solid fa-database text-4xl mb-2"></i>
+        MySQL
+      </div>
+      <div class="blue-card p-4 text-center flex flex-col items-center">
+        <i class="fa-brands fa-html5 text-4xl mb-2"></i>
+        HTML/CSS
+      </div>
+      <div class="blue-card p-4 text-center flex flex-col items-center">
+
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" class="mb-2">
+          <circle cx="24" cy="24" r="22" stroke="#1b4fae" stroke-width="4" fill="#fff"/>
+          <text x="50%" y="58%" text-anchor="middle" fill="#1b4fae" font-size="22" font-family="Montserrat, Arial" font-weight="bold" dy=".3em">C</text>
+        </svg>
+        C
+      </div>
+      <div class="blue-card p-4 text-center flex flex-col items-center">
+    
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" class="mb-2">
+          <circle cx="24" cy="24" r="22" stroke="#1b4fae" stroke-width="4" fill="#fff"/>
+          <text x="50%" y="58%" text-anchor="middle" fill="#1b4fae" font-size="18" font-family="Montserrat, Arial" font-weight="bold" dy=".3em">C++</text>
+        </svg>
+        C++
+      </div>
+      <div class="blue-card p-4 text-center flex flex-col items-center">
+    
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" class="mb-2">
+          <circle cx="24" cy="24" r="22" stroke="#1b4fae" stroke-width="4" fill="#fff"/>
+          <text x="50%" y="58%" text-anchor="middle" fill="#1b4fae" font-size="18" font-family="Montserrat, Arial" font-weight="bold" dy=".3em">C#</text>
+        </svg>
+        C#
+      </div>
+    </div>
+  </section>
+
+  <div class="w-full h-1 bg-[#1b4fae] my-12 rounded-full"></div>
+
+
+  <section id="education" class="py-16 px-6 mb-24" data-aos="fade-up">
+    <h2 class="text-3xl md:text-4xl blue-title mb-8 text-center">Education</h2>
+    <div class="blue-card p-6 max-w-2xl mx-auto">
+      <h3 class="text-xl mb-2">Student of Computer Science</h3>
+      <p>Universitas Pendidikan Ganesha, 2023 - Present</p>
+    </div>
+  </section>
+
+  <div class="w-full h-1 bg-[#1b4fae] my-12 rounded-full"></div>
+
+ 
+  <section id="project" class="py-16 px-6 mb-24" data-aos="fade-up">
+    <h2 class="text-3xl md:text-4xl blue-title mb-8 text-center">Project</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="blue-card p-6">
+        <h3 class="text-xl mb-2">Hotel Reservation App "BookIn"</h3>
+        <p>Developed a Java desktop application for hotel and villa booking with MySQL integration.</p>
+      </div>
+      <div class="blue-card p-6">
+        <h3 class="text-xl mb-2">Portfolio Website</h3>
+        <p>Built a personal portfolio website with modern style using Tailwind CSS.</p>
+      </div>
+      <div class="blue-card p-6">
+        <h3 class="text-xl mb-2">Snake Game</h3>
+        <p>Play a classic Snake Game made with HTML & JavaScript.</p>
+        <a href="snakegame.html" target="_blank" class="btn-blue px-4 py-2 rounded-full font-bold shadow-md mt-4 inline-block">
+          Play Snake Game
+        </a>
+      </div>
+      <div class="blue-card p-6">
+        <h3 class="text-xl mb-2">Geometry Calculator</h3>
+        <p>Calculate area, perimeter, volume, and surface area for various 2D and 3D shapes. Try the calculator for cubes, spheres, cylinders, cones, and more!</p>
+        <a href="kalk.html" target="_blank" class="btn-blue px-4 py-2 rounded-full font-bold shadow-md mt-4 inline-block">
+          Open Geometry Calculator
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="w-full h-1 bg-[#1b4fae] my-12 rounded-full"></div>
+
+
+  <section id="contact" class="py-16 px-6 mb-24" data-aos="fade-up">
+    <h2 class="text-3xl md:text-4xl blue-title mb-8 text-center">Contact</h2>
+    <div class="blue-card p-8 max-w-xl mx-auto text-center">
+      <p class="mb-6">Let's connect and create something awesome together!</p>
+      <div class="flex justify-center gap-6 text-2xl">
+        <a href="#" class="icon-btn" title="LinkedIn" target="_blank" rel="noopener">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="#" class="icon-btn" title="Github" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://instagram.com/aryadharma._" class="icon-btn" title="Instagram" target="_blank" rel="noopener">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+      <div class="mt-8">
+        <a href="mailto:your@email.com" class="btn-blue px-6 py-2 rounded-full font-bold shadow-md">Send Email</a>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="w-full bg-[#1b4fae] text-white text-center py-6 mt-12">
+    <p class="text-lg font-bold tracking-wide">&copy; 2025 Arya Dharma. All rights reserved.</p>
+  </footer>
+
+ 
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true });
+  </script>
+
+
+  <script>
+    const words = ["Web Developer", "Desktop Developer", "UI/UX Designer", "Computer Science Student"];
+    let i = 0;
+    let j = 0;
+    let currentWord = "";
+    let isDeleting = false;
+    const typingElement = document.getElementById("typing");
+
+    function type() {
+      if (i < words.length) {
+        if (!isDeleting && j <= words[i].length) {
+          currentWord = words[i].substring(0, j++);
+          typingElement.textContent = currentWord;
+        }
+        if (isDeleting && j >= 0) {
+          currentWord = words[i].substring(0, j--);
+          typingElement.textContent = currentWord;
+        }
+        if (j === words[i].length + 1) {
+          isDeleting = true;
+          setTimeout(type, 1000);
+          return;
+        } else if (j < 0) {
+          isDeleting = false;
+          i++;
+          if (i === words.length) i = 0;
+        }
+      }
+      setTimeout(type, isDeleting ? 80 : 150);
+    }
+    type();
+  </script>
+
+
+  <script>
+  const sections = ["home", "services", "skills", "education", "project", "contact"];
+  const navLinks = document.querySelectorAll('nav a');
+
+  function setActiveNav() {
+    let current = "";
+    const scrollY = window.scrollY;
+    const windowBottom = scrollY + window.innerHeight;
+    const docHeight = document.body.offsetHeight;
+
+    sections.forEach(id => {
+      const section = document.getElementById(id);
+      if (section) {
+        const sectionTop = section.getBoundingClientRect().top + scrollY - 140;
+        if (scrollY >= sectionTop) {
+          current = id;
+        }
+      }
+    });
+
+ 
+    if (windowBottom >= docHeight - 10) {
+      current = "contact";
+    }
+
+    navLinks.forEach(link => {
+      link.classList.remove('nav-active');
+      if (link.getAttribute('href') === "#" + current) {
+        link.classList.add('nav-active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', setActiveNav);
+  window.addEventListener('load', setActiveNav);
+  </script>
+
+  <script>
+  const nightToggle = document.getElementById('nightToggle');
+  nightToggle.addEventListener('click', function() {
+    document.body.classList.toggle('night');
+    nightToggle.textContent = document.body.classList.contains('night') ? 'Day Mode' : 'Night Mode';
+  });
+
+ 
+  const nightStyle = document.createElement('style');
+  nightStyle.innerHTML = `
+    body.night {
+      background: #181c25 !important;
+      color: #e3e8f7 !important;
+    }
+    body.night .blue-card {
+      background: #232a3a !important;
+      color: #e3e8f7 !important;
+    }
+    body.night .btn-blue, body.night .icon-btn {
+      background: #0e1a3a !important;
+      color: #e3e8f7 !important;
+      border-color: #1b4fae !important;
+    }
+    body.night .btn-blue:hover, body.night .icon-btn:hover {
+      background: #1b4fae !important;
+      color: #fff !important;
+    }
+    body.night .blue-title, body.night .blue-accent {
+      color: #6ea8ff !important;
+      background: #0e1a3a !important;
+    }
+    body.night footer {
+      background: #0e1a3a !important;
+      color: #e3e8f7 !important;
+    }
+    body.night .nav-active {
+      border-bottom: 2px solid #6ea8ff !important;
+      color: #6ea8ff !important;
+    }
+    body.night .profile-photo {
+      background: #232a3a !important;
+    }
+  `;
+  document.head.appendChild(nightStyle);
+  </script>
+
+</body>
+</html>

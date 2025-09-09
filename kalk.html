@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Geometry Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #f6f6f3;
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: #1b4fae;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .bg-svg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .container {
+      max-width: 600px;
+      margin: 60px auto 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px #1b4fae22;
+      padding: 32px 24px;
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      text-align: center;
+      color: #1b4fae;
+      margin-bottom: 24px;
+    }
+    select, input, button {
+      font-family: inherit;
+      font-size: 1rem;
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #1b4fae;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      background: #1b4fae;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #fff;
+      color: #1b4fae;
+      border: 2px solid #1b4fae;
+    }
+    .result {
+      margin-top: 18px;
+      padding: 12px;
+      background: #f6f6f3;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #1b4fae;
+      text-align: center;
+      border: 1px solid #1b4fae;
+    }
+    .input-group {
+      margin-bottom: 12px;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+    #backBtn {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      padding: 8px 24px;
+      font-size: 1rem;
+      border-radius: 999px;
+      border: none;
+      background: #1b4fae;
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 2px 8px #1b4fae33;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      z-index: 2;
+    }
+    #backBtn:hover {
+      background: #fff;
+      color: #1b4fae;
+      border: 2px solid #1b4fae;
+    }
+    @media (max-width: 700px) {
+      .container { margin: 24px 4px 24px 4px; padding: 18px 6px; }
+      #backBtn { left: 8px; top: 8px; font-size: 0.9rem; padding: 6px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-svg">
+    <svg width="100%" height="100%" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;">
+      <g opacity="0.13">
+        <rect x="60" y="60" width="220" height="520" rx="40" stroke="#1b4fae" stroke-width="3"/>
+        <rect x="900" y="120" width="200" height="400" rx="60" stroke="#1b4fae" stroke-width="3"/>
+        <circle cx="1100" cy="80" r="60" stroke="#1b4fae" stroke-width="3"/>
+        <path d="M120 740 Q300 680 480 740" stroke="#1b4fae" stroke-width="3" fill="none"/>
+        <path d="M800 700 Q950 780 1180 700" stroke="#1b4fae" stroke-width="3" fill="none"/>
+        <circle cx="320" cy="260" r="18" stroke="#1b4fae" stroke-width="2"/>
+        <rect x="370" y="370" width="40" height="40" rx="8" stroke="#1b4fae" stroke-width="2"/>
+        <rect x="1050" y="680" width="60" height="20" rx="6" stroke="#1b4fae" stroke-width="2"/>
+        <circle cx="700" cy="600" r="12" stroke="#1b4fae" stroke-width="2"/>
+        <rect x="900" y="220" width="30" height="30" rx="6" stroke="#1b4fae" stroke-width="2"/>
+        <path d="M1150 400 l40 0 l0 40 l-40 0 Z" stroke="#1b4fae" stroke-width="2" fill="none"/>
+        <circle cx="400" cy="760" r="10" stroke="#1b4fae" stroke-width="2"/>
+        <rect x="200" y="700" width="24" height="24" rx="4" stroke="#1b4fae" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+
+
+  <button id="backBtn" onclick="window.location.href='index.html'"
+    style="position:fixed;top:18px;left:24px;z-index:10;padding:4px 12px;font-size:0.95rem;">
+    &larr; Back to Portfolio
+  </button>
+
+  <div class="container">
+    <h1>Geometry Calculator</h1>
+    <select id="shape" onchange="showInputs()">
+      <option value="">-- Select Shape --</option>
+      <optgroup label="2D Shapes">
+        <option value="square">Square</option>
+        <option value="rectangle">Rectangle</option>
+        <option value="circle">Circle</option>
+        <option value="triangle">Triangle</option>
+        <option value="trapezoid">Trapezoid</option>
+      </optgroup>
+      <optgroup label="3D Shapes">
+        <option value="cube">Cube</option>
+        <option value="rectangular_prism">Rectangular Prism</option>
+        <option value="sphere">Sphere</option>
+        <option value="cylinder">Cylinder</option>
+        <option value="cone">Cone</option>
+      </optgroup>
+    </select>
+    <form id="inputForm" onsubmit="calculate(event)">
+      <div id="inputs"></div>
+      <button type="submit" id="calcBtn" style="display:none;">Calculate</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+  <script>
+    function showInputs() {
+      const shape = document.getElementById('shape').value;
+      const inputsDiv = document.getElementById('inputs');
+      const calcBtn = document.getElementById('calcBtn');
+      inputsDiv.innerHTML = '';
+      calcBtn.style.display = shape ? 'block' : 'none';
+      document.getElementById('result').textContent = '';
+      let html = '';
+      if (shape === "square") {
+        html += `<div class="input-group"><label>Side Length</label><input type="number" step="any" name="side" required></div>`;
+      } else if (shape === "rectangle") {
+        html += `<div class="input-group"><label>Length</label><input type="number" step="any" name="length" required></div>`;
+        html += `<div class="input-group"><label>Width</label><input type="number" step="any" name="width" required></div>`;
+      } else if (shape === "circle") {
+        html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
+      } else if (shape === "triangle") {
+        html += `<div class="input-group"><label>Base</label><input type="number" step="any" name="base" required></div>`;
+        html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
+      } else if (shape === "trapezoid") {
+        html += `<div class="input-group"><label>Base 1</label><input type="number" step="any" name="base1" required></div>`;
+        html += `<div class="input-group"><label>Base 2</label><input type="number" step="any" name="base2" required></div>`;
+        html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
+      } else if (shape === "cube") {
+        html += `<div class="input-group"><label>Side Length</label><input type="number" step="any" name="side" required></div>`;
+      } else if (shape === "rectangular_prism") {
+        html += `<div class="input-group"><label>Length</label><input type="number" step="any" name="length" required></div>`;
+        html += `<div class="input-group"><label>Width</label><input type="number" step="any" name="width" required></div>`;
+        html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
+      } else if (shape === "sphere") {
+        html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
+      } else if (shape === "cylinder") {
+        html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
+        html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
+      } else if (shape === "cone") {
+        html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
+        html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
+      }
+      inputsDiv.innerHTML = html;
+    }
+
+    function calculate(e) {
+      e.preventDefault();
+      const shape = document.getElementById('shape').value;
+      const form = e.target;
+      let result = '';
+      const pi = Math.PI;
+
+      if (shape === "square") {
+        const s = parseFloat(form.side.value);
+        result = `Area: ${s*s} | Perimeter: ${4*s}`;
+      } else if (shape === "rectangle") {
+        const l = parseFloat(form.length.value);
+        const w = parseFloat(form.width.value);
+        result = `Area: ${l*w} | Perimeter: ${2*(l+w)}`;
+      } else if (shape === "circle") {
+        const r = parseFloat(form.radius.value);
+        result = `Area: ${(pi*r*r).toFixed(2)} | Circumference: ${(2*pi*r).toFixed(2)}`;
+      } else if (shape === "triangle") {
+        const b = parseFloat(form.base.value);
+        const h = parseFloat(form.height.value);
+        result = `Area: ${(0.5*b*h).toFixed(2)}`;
+      } else if (shape === "trapezoid") {
+        const b1 = parseFloat(form.base1.value);
+        const b2 = parseFloat(form.base2.value);
+        const h = parseFloat(form.height.value);
+        result = `Area: ${(((b1+b2)/2)*h).toFixed(2)}`;
+      } else if (shape === "cube") {
+        const s = parseFloat(form.side.value);
+        result = `Volume: ${(s**3).toFixed(2)} | Surface Area: ${(6*s*s).toFixed(2)}`;
+      } else if (shape === "rectangular_prism") {
+        const l = parseFloat(form.length.value);
+        const w = parseFloat(form.width.value);
+        const h = parseFloat(form.height.value);
+        result = `Volume: ${(l*w*h).toFixed(2)} | Surface Area: ${(2*(l*w + l*h + w*h)).toFixed(2)}`;
+      } else if (shape === "sphere") {
+        const r = parseFloat(form.radius.value);
+        result = `Volume: ${( (4/3)*pi*r**3 ).toFixed(2) } | Surface Area: ${(4*pi*r*r).toFixed(2)}`;
+      } else if (shape === "cylinder") {
+        const r = parseFloat(form.radius.value);
+        const h = parseFloat(form.height.value);
+        result = `Volume: ${(pi*r*r*h).toFixed(2)} | Surface Area: ${(2*pi*r*(r+h)).toFixed(2)}`;
+      } else if (shape === "cone") {
+        const r = parseFloat(form.radius.value);
+        const h = parseFloat(form.height.value);
+        const l = Math.sqrt(r*r + h*h);
+        result = `Volume: ${( (1/3)*pi*r*r*h ).toFixed(2) } | Surface Area: ${(pi*r*(r+l)).toFixed(2)}`;
+      }
+      document.getElementById('result').textContent = result;
+    }
+  </script>
+</body>
+</html>
