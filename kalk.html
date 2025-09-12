@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <title>Geometry Calculator</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <style>
     body {
       background: #f6f6f3;
@@ -133,7 +135,7 @@
 
   <div class="container">
     <h1>Geometry Calculator</h1>
-    <select id="shape" onchange="showInputs()">
+    <select id="shape">
       <option value="">-- Select Shape --</option>
       <optgroup label="2D Shapes">
         <option value="square">Square</option>
@@ -150,102 +152,113 @@
         <option value="cone">Cone</option>
       </optgroup>
     </select>
-    <form id="inputForm" onsubmit="calculate(event)">
+    <form id="inputForm">
       <div id="inputs"></div>
       <button type="submit" id="calcBtn" style="display:none;">Calculate</button>
     </form>
     <div class="result" id="result"></div>
   </div>
+
   <script>
-    function showInputs() {
-      const shape = document.getElementById('shape').value;
-      const inputsDiv = document.getElementById('inputs');
-      const calcBtn = document.getElementById('calcBtn');
-      inputsDiv.innerHTML = '';
-      calcBtn.style.display = shape ? 'block' : 'none';
-      document.getElementById('result').textContent = '';
-      let html = '';
-      if (shape === "square") {
-        html += `<div class="input-group"><label>Side Length</label><input type="number" step="any" name="side" required></div>`;
-      } else if (shape === "rectangle") {
-        html += `<div class="input-group"><label>Length</label><input type="number" step="any" name="length" required></div>`;
-        html += `<div class="input-group"><label>Width</label><input type="number" step="any" name="width" required></div>`;
-      } else if (shape === "circle") {
-        html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
-      } else if (shape === "triangle") {
-        html += `<div class="input-group"><label>Base</label><input type="number" step="any" name="base" required></div>`;
-        html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
-      } else if (shape === "trapezoid") {
-        html += `<div class="input-group"><label>Base 1</label><input type="number" step="any" name="base1" required></div>`;
-        html += `<div class="input-group"><label>Base 2</label><input type="number" step="any" name="base2" required></div>`;
-        html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
-      } else if (shape === "cube") {
-        html += `<div class="input-group"><label>Side Length</label><input type="number" step="any" name="side" required></div>`;
-      } else if (shape === "rectangular_prism") {
-        html += `<div class="input-group"><label>Length</label><input type="number" step="any" name="length" required></div>`;
-        html += `<div class="input-group"><label>Width</label><input type="number" step="any" name="width" required></div>`;
-        html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
-      } else if (shape === "sphere") {
-        html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
-      } else if (shape === "cylinder") {
-        html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
-        html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
-      } else if (shape === "cone") {
-        html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
-        html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
-      }
-      inputsDiv.innerHTML = html;
-    }
+    $(document).ready(function(){
 
-    function calculate(e) {
-      e.preventDefault();
-      const shape = document.getElementById('shape').value;
-      const form = e.target;
-      let result = '';
-      const pi = Math.PI;
 
-      if (shape === "square") {
-        const s = parseFloat(form.side.value);
-        result = `Area: ${s*s} | Perimeter: ${4*s}`;
-      } else if (shape === "rectangle") {
-        const l = parseFloat(form.length.value);
-        const w = parseFloat(form.width.value);
-        result = `Area: ${l*w} | Perimeter: ${2*(l+w)}`;
-      } else if (shape === "circle") {
-        const r = parseFloat(form.radius.value);
-        result = `Area: ${(pi*r*r).toFixed(2)} | Circumference: ${(2*pi*r).toFixed(2)}`;
-      } else if (shape === "triangle") {
-        const b = parseFloat(form.base.value);
-        const h = parseFloat(form.height.value);
-        result = `Area: ${(0.5*b*h).toFixed(2)}`;
-      } else if (shape === "trapezoid") {
-        const b1 = parseFloat(form.base1.value);
-        const b2 = parseFloat(form.base2.value);
-        const h = parseFloat(form.height.value);
-        result = `Area: ${(((b1+b2)/2)*h).toFixed(2)}`;
-      } else if (shape === "cube") {
-        const s = parseFloat(form.side.value);
-        result = `Volume: ${(s**3).toFixed(2)} | Surface Area: ${(6*s*s).toFixed(2)}`;
-      } else if (shape === "rectangular_prism") {
-        const l = parseFloat(form.length.value);
-        const w = parseFloat(form.width.value);
-        const h = parseFloat(form.height.value);
-        result = `Volume: ${(l*w*h).toFixed(2)} | Surface Area: ${(2*(l*w + l*h + w*h)).toFixed(2)}`;
-      } else if (shape === "sphere") {
-        const r = parseFloat(form.radius.value);
-        result = `Volume: ${( (4/3)*pi*r**3 ).toFixed(2) } | Surface Area: ${(4*pi*r*r).toFixed(2)}`;
-      } else if (shape === "cylinder") {
-        const r = parseFloat(form.radius.value);
-        const h = parseFloat(form.height.value);
-        result = `Volume: ${(pi*r*r*h).toFixed(2)} | Surface Area: ${(2*pi*r*(r+h)).toFixed(2)}`;
-      } else if (shape === "cone") {
-        const r = parseFloat(form.radius.value);
-        const h = parseFloat(form.height.value);
-        const l = Math.sqrt(r*r + h*h);
-        result = `Volume: ${( (1/3)*pi*r*r*h ).toFixed(2) } | Surface Area: ${(pi*r*(r+l)).toFixed(2)}`;
-      }
-      document.getElementById('result').textContent = result;
-    }
+      $("#shape").on("change", function(){
+        const shape = $(this).val();
+        const inputsDiv = $("#inputs");
+        const calcBtn = $("#calcBtn");
+        inputsDiv.html("");
+        $("#result").text("");
+        if(shape){
+          calcBtn.show();
+        } else {
+          calcBtn.hide();
+        }
+
+        let html = "";
+        if (shape === "square") {
+          html += `<div class="input-group"><label>Side Length</label><input type="number" step="any" name="side" required></div>`;
+        } else if (shape === "rectangle") {
+          html += `<div class="input-group"><label>Length</label><input type="number" step="any" name="length" required></div>`;
+          html += `<div class="input-group"><label>Width</label><input type="number" step="any" name="width" required></div>`;
+        } else if (shape === "circle") {
+          html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
+        } else if (shape === "triangle") {
+          html += `<div class="input-group"><label>Base</label><input type="number" step="any" name="base" required></div>`;
+          html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
+        } else if (shape === "trapezoid") {
+          html += `<div class="input-group"><label>Base 1</label><input type="number" step="any" name="base1" required></div>`;
+          html += `<div class="input-group"><label>Base 2</label><input type="number" step="any" name="base2" required></div>`;
+          html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
+        } else if (shape === "cube") {
+          html += `<div class="input-group"><label>Side Length</label><input type="number" step="any" name="side" required></div>`;
+        } else if (shape === "rectangular_prism") {
+          html += `<div class="input-group"><label>Length</label><input type="number" step="any" name="length" required></div>`;
+          html += `<div class="input-group"><label>Width</label><input type="number" step="any" name="width" required></div>`;
+          html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
+        } else if (shape === "sphere") {
+          html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
+        } else if (shape === "cylinder") {
+          html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
+          html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
+        } else if (shape === "cone") {
+          html += `<div class="input-group"><label>Radius</label><input type="number" step="any" name="radius" required></div>`;
+          html += `<div class="input-group"><label>Height</label><input type="number" step="any" name="height" required></div>`;
+        }
+        inputsDiv.html(html);
+      });
+
+      $("#inputForm").on("submit", function(e){
+        e.preventDefault();
+        const shape = $("#shape").val();
+        const pi = Math.PI;
+        let result = "";
+
+        if (shape === "square") {
+          const s = parseFloat($("input[name='side']").val());
+          result = `Area: ${s*s} | Perimeter: ${4*s}`;
+        } else if (shape === "rectangle") {
+          const l = parseFloat($("input[name='length']").val());
+          const w = parseFloat($("input[name='width']").val());
+          result = `Area: ${l*w} | Perimeter: ${2*(l+w)}`;
+        } else if (shape === "circle") {
+          const r = parseFloat($("input[name='radius']").val());
+          result = `Area: ${(pi*r*r).toFixed(2)} | Circumference: ${(2*pi*r).toFixed(2)}`;
+        } else if (shape === "triangle") {
+          const b = parseFloat($("input[name='base']").val());
+          const h = parseFloat($("input[name='height']").val());
+          result = `Area: ${(0.5*b*h).toFixed(2)}`;
+        } else if (shape === "trapezoid") {
+          const b1 = parseFloat($("input[name='base1']").val());
+          const b2 = parseFloat($("input[name='base2']").val());
+          const h = parseFloat($("input[name='height']").val());
+          result = `Area: ${(((b1+b2)/2)*h).toFixed(2)}`;
+        } else if (shape === "cube") {
+          const s = parseFloat($("input[name='side']").val());
+          result = `Volume: ${(s**3).toFixed(2)} | Surface Area: ${(6*s*s).toFixed(2)}`;
+        } else if (shape === "rectangular_prism") {
+          const l = parseFloat($("input[name='length']").val());
+          const w = parseFloat($("input[name='width']").val());
+          const h = parseFloat($("input[name='height']").val());
+          result = `Volume: ${(l*w*h).toFixed(2)} | Surface Area: ${(2*(l*w + l*h + w*h)).toFixed(2)}`;
+        } else if (shape === "sphere") {
+          const r = parseFloat($("input[name='radius']").val());
+          result = `Volume: ${((4/3)*pi*r**3).toFixed(2)} | Surface Area: ${(4*pi*r*r).toFixed(2)}`;
+        } else if (shape === "cylinder") {
+          const r = parseFloat($("input[name='radius']").val());
+          const h = parseFloat($("input[name='height']").val());
+          result = `Volume: ${(pi*r*r*h).toFixed(2)} | Surface Area: ${(2*pi*r*(r+h)).toFixed(2)}`;
+        } else if (shape === "cone") {
+          const r = parseFloat($("input[name='radius']").val());
+          const h = parseFloat($("input[name='height']").val());
+          const l = Math.sqrt(r*r + h*h);
+          result = `Volume: ${((1/3)*pi*r*r*h).toFixed(2)} | Surface Area: ${(pi*r*(r+l)).toFixed(2)}`;
+        }
+
+        $("#result").text(result);
+      });
+
+    });
   </script>
 </body>
 </html>
